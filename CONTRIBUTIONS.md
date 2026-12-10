@@ -1,8 +1,8 @@
-# Contributions — Project 2 Group 4 · Joshua Larenas & Caleb Allen & Sam Platzer
+# Contributions — Final Project Group 4 · Joshua Larenas & Caleb Allen & Sam Platzer
 
 
 **Members:** Joshua Larenas & Caleb Allen & Sam Platzer  
-**Repo:** https://github.com/Joshlarenas/V-V-Project-2
+**Repo:** https://github.com/Joshlarenas/V-V-Project-Final
 
 
 **Track:** Track A (RV32I Core)  
@@ -15,7 +15,7 @@
 
 ## How to read this file
 
-This document outlines each group member's contributions throughout Project 2, including the files and commits that provide evidence of their work. Since our group completed the project within one week, all contributions are documented together rather than separated into milestones.
+This document outlines each group member's contributions throughout the Final Project, including the files and commits that provide evidence of their work. Since our group completed the project within one week, all contributions are documented together rather than separated into milestones.
 
 ---
 
