@@ -1,0 +1,95 @@
+rv:
+  cover_percentage: 100.0
+  coverage: 42
+  size: 42
+  type: <class 'cocotb_coverage.coverage.CoverItem'>
+rv.beq_dir:
+  at_least: 1
+  bins:_hits:
+    backward: 2
+    forward: 150
+  cover_percentage: 100.0
+  coverage: 2
+  size: 2
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+rv.beq_taken:
+  at_least: 1
+  bins:_hits:
+    not taken: 106
+    taken: 46
+  cover_percentage: 100.0
+  coverage: 2
+  size: 2
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+rv.beq_taken_x_dir:
+  at_least: 1
+  bins:_hits:
+    ('not taken', 'backward'): 1
+    ('not taken', 'forward'): 105
+    ('taken', 'backward'): 1
+    ('taken', 'forward'): 45
+  cover_percentage: 100.0
+  coverage: 4
+  size: 4
+  type: <class 'cocotb_coverage.coverage.CoverCross'>
+  weight: 1
+rv.dest:
+  at_least: 1
+  bins:_hits:
+    other: 1484
+    x0: 173
+  cover_percentage: 100.0
+  coverage: 2
+  size: 2
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+rv.kind:
+  at_least: 1
+  bins:_hits:
+    add: 132
+    addi: 146
+    and: 133
+    andi: 126
+    beq: 152
+    jal: 131
+    lw: 126
+    or: 133
+    ori: 147
+    sub: 135
+    sw: 144
+    xor: 152
+  cover_percentage: 100.0
+  coverage: 12
+  size: 12
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+rv.kind_x_dest:
+  at_least: 1
+  bins:_hits:
+    ('add', 'other'): 120
+    ('add', 'x0'): 12
+    ('addi', 'other'): 130
+    ('addi', 'x0'): 16
+    ('and', 'other'): 118
+    ('and', 'x0'): 15
+    ('andi', 'other'): 105
+    ('andi', 'x0'): 21
+    ('jal', 'other'): 113
+    ('jal', 'x0'): 18
+    ('lw', 'other'): 109
+    ('lw', 'x0'): 17
+    ('or', 'other'): 118
+    ('or', 'x0'): 15
+    ('ori', 'other'): 126
+    ('ori', 'x0'): 21
+    ('sub', 'other'): 123
+    ('sub', 'x0'): 12
+    ('xor', 'other'): 134
+    ('xor', 'x0'): 18
+  cover_percentage: 100.0
+  coverage: 20
+  size: 20
+  type: <class 'cocotb_coverage.coverage.CoverCross'>
+  weight: 1

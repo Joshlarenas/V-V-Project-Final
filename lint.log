@@ -1,0 +1,12 @@
+$ verilator --lint-only -Wall --top-module rv32i_top rv32i_core.sv rv32i_top.sv rv32i_imem.sv rv32i_dmem.sv
+%Warning-UNUSEDSIGNAL: rv32i_core.sv:54:17: Bits of signal are not used: 'funct7'[6,4:0]
+%Warning-UNUSEDSIGNAL: rv32i_core.sv:75:28: Signal is not used: 'mem_read'
+%Warning-UNUSEDSIGNAL: rv32i_imem.sv:12:25: Bits of signal are not used: 'addr'[31:8,1:0]
+%Warning-UNUSEDSIGNAL: rv32i_dmem.sv:12:27: Bits of signal are not used: 'addr'[31:8,1:0]
+%Error: Exiting due to 4 warning(s)
+
+$ verilator --lint-only -Wall --top-module rv32i_top lint_waivers.vlt rv32i_core.sv rv32i_top.sv rv32i_imem.sv rv32i_dmem.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.052 2026-09-05 rev vUNKNOWN-built20260905
+- Verilator: Built from 0.112 MB sources in 5 modules, into 0.082 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.008 s (elab=0.001, cvt=0.004, bld=0.000); cpu 0.008 s on 1 threads; allocated 12.250 MB
+exit 0

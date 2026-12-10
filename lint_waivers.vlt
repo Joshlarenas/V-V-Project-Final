@@ -1,0 +1,5 @@
+`verilator_config
+lint_off -rule UNUSEDSIGNAL -file "*rv32i_imem.sv" -match "*'addr'*"
+lint_off -rule UNUSEDSIGNAL -file "*rv32i_dmem.sv" -match "*'addr'*"
+lint_off -rule UNUSEDSIGNAL -file "*rv32i_core.sv" -match "*'mem_read'*"
+lint_off -rule UNUSEDSIGNAL -file "*rv32i_core.sv" -match "*'funct7'*"

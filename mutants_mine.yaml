@@ -1,0 +1,10 @@
+dut: rv32i_core.sv
+mutants:
+  - id: or_clears_bit0
+    desc: "F4, F8: the OR result always has bit 0 clear (or and ori wrong for odd results)"
+    find: "ALU_OR:  alu_result = rs1_val | alu_b;"
+    replace: "ALU_OR:  alu_result = (rs1_val | alu_b) & ~32'd1;"
+  - id: jal_backward_wrong
+    desc: "F12: a jal with a negative offset uses the wrong immediate"
+    find: "imm       = imm_j;"
+    replace: "imm       = instr[31] ? imm_i : imm_j;"
