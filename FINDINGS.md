@@ -39,7 +39,7 @@ clean RTL: 7 tests passed.
 
 | Mutant | What it changes | Reachable by my stimulus? | Observable by my checks? | Why it survived |
 |--------|-----------------|---------------------------|--------------------------|-----------------|
-| jal_backward_wrong | a jal with a negative offset uses the wrong immediate | no | yes | Reachability: random programs only jump forward |
+| jal_backward_wrong | a jal calculates the wrong target when the offset is negative | no | yes | Reachability: random programs only jump forward, meaning it never executed a negative offset|
 
 ## What I changed, and what it bought
 
