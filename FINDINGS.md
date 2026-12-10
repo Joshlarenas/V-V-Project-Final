@@ -1,4 +1,4 @@
-# FINDINGS — Final Project Track A · Joshua Larenas & Caleb Allen
+# FINDINGS — Final Project Track A · Joshua Larenas & Caleb Allen & Samuel Platzer
 
 The mutation score represents how many faulty versions of the core our testbench was able to detect out of the total tested. Functional coverage measures how many of our testing scenarios were exercised. Neither guarantees that every possible fault can be detected.
 
@@ -49,12 +49,13 @@ clean RTL: 7 tests passed.
 
 ## Security question
 
-The spec says every word outside the 12 instructions is a no-op. `test_outside_the_table` tried one word for each of the 122 opcodes no instruction uses, and **0 of 122** changed state. `test_table_opcodes_outside_the_table` tried words that use one of the table's opcodes with a funct3/funct7 that is not in the table (sll, slt, bne, lb, sb, ...), and **101 of 131** changed state. The ISS does the same thing as the core for all but one of them (`0xc0340633`, where the core runs sub and the ISS runs add). So yes, encodings outside the contract can change state.
+According to the spec, anything outside the 12 supported instructions should act as a NOP (no operation. In test_outside_the_table, we tested one encoding for each of the 122 unused opcodes, and 0 of 122 changed state. In test_table_opcodes_outside_the_table, we tested encodings that used a supported opcode with an unsupported funct3 or funct7 combination, and 101 of 131 changed state. The ISS and the core agreed on all but one encoding, 0xc0340633. For this, the core ran sub and the ISS ran add. This shows that encodings outside the 12 supported instructions can change the core’s state.
 
 ## Residual risk
 
-1. **Data memory and pc (observability):** the scoreboard only compares registers, so a bad store or jump is only caught once it reaches a register.
-2. **Bugs shared with the ISS (observability):** the scoreboard only fails when the core and the ISS disagree, and the security sweep shows they can be wrong the same way.
+1. **Data memory and pc (observability):** the scoreboard only checks registers, so a bad store or jump is only caught once it reaches a register.
+2. **Bugs shared with the ISS (observability):** the scoreboard only fails when the core and the ISS dont match each other, and the security sweep shows they can both behave the same and still be incorrect for the spec..
 3. **Backward jumps in random programs (reachability):** random programs only jump forward, so backward branches and jumps are only tested by two directed tests.
 
-**If I had another day:** I would add data memory and pc to the scoreboard check.
+**If I had another day:** If we had another day, we would update the scoreboard to check the program counter and data memory after each instruction. We would also add a check based directly on the spec to make sure unsupported encodings act as NOPs, since the core and ISS can make the same mistake. Finally, we would add backward branches and jumps to the random tests and limit how long each program can run so it can’t loop forever.
+
