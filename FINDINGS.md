@@ -49,7 +49,7 @@ clean RTL: 7 tests passed.
 
 ## Security question
 
-According to the spec, anything outside the 12 supported instructions should act as a NOP (no operation. In test_outside_the_table, we tested one encoding for each of the 122 unused opcodes, and 0 of 122 changed state. In test_table_opcodes_outside_the_table, we tested encodings that used a supported opcode with an unsupported funct3 or funct7 combination, and 101 of 131 changed state. The ISS and the core agreed on all but one encoding, 0xc0340633. For this, the core ran sub and the ISS ran add. This shows that encodings outside the 12 supported instructions can change the core’s state.
+According to the spec, anything outside the 12 supported instructions should act as a NOP (no operation). We tested different unsupported instructions and found that some still changed the core’s state. In test_table_opcodes_outside_the_table, we tested encodings that used a supported opcode with an unsupported funct3 or funct7 combination, and 101 of 131 changed state. The core and the reference model often behaved the same way, so comparing them alone wouldn’t catch those cases. Based on what we tested, the core doesn’t always follow the spec for unsupported instructions.
 
 ## Residual risk
 
