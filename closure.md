@@ -1,4 +1,4 @@
-# Coverage closure — RV32I Core · Caleb Allen & Joshua Larenas
+# Coverage closure — RV32I Core · Caleb Allen, Joshua Larenas & Sam Platzer
 
 ## 1. The number
 
@@ -9,7 +9,7 @@
 | Cross `rv.beq_taken_x_dir` closed | 4 / 4 bins |
 | Target declared in my vplan | 100% |
 | Reached | 100% (42 / 42 bins) |
-| Vectors to closure | 1,652 random instructions + 6 directed |
+| Vectors to closure | 1,652 random instructions + 6 directed steps (5 sampled non-halt instructions) |
 | Vectors soaked past closure | 1,327 instructions after kind_x_dest closed |
 
 **How the report was produced:**
@@ -30,7 +30,18 @@ make
 | 30 | 1,652 | 100.0% | 50.0% |
 | after test_loop_backward | | 100.0% | 100.0% |
 
-**Shape of the curve:** kind_x_dest climbed quickly and closed after 6 programs. beq_taken_x_dir stayed flat at 50% for all 30 programs.
+**Shape of the curve:** Instruction/destination coverage reached 100% after six programs. Branch coverage stayed at 50% because random branches were forward-only.
+
+```mermaid
+xychart-beta
+    title "Coverage convergence"
+    x-axis "Programs (31 = directed loop)" [1, 2, 3, 4, 5, 6, 30, 31]
+    y-axis "Coverage (%)" 0 --> 100
+    line [55, 65, 90, 95, 95, 100, 100, 100]
+    line [50, 50, 50, 50, 50, 50, 50, 100]
+```
+
+The first line shows instruction/destination coverage, and the second shows branch coverage. The final point represents the directed test. Full results are in `curve.csv`.
 
 **The last bins to close, and what it took:**
 
@@ -38,7 +49,7 @@ make
 |-----|-----------------|--------------------------|
 | (taken, backward), (not taken, backward) | The constraints only allow forward jumps, so random can never reach them | Directed test `test_loop_backward` |
 
-**Why I stopped where I stopped:** Every bin was hit. We kept the full 30 programs so that bugs still have time to show up after the bins close.
+**Why I stopped where I stopped:** We ran all 30 random programs and used a directed test to close the remaining bins.
 
 ## 3. Bin justification
 
@@ -49,19 +60,21 @@ make
 
 ## 4. What the cross is aimed at
 
-**The bug `rv.kind_x_dest` is aimed at:** an instruction that writes x0, or one that does not write its rd.
+**The bug `rv.kind_x_dest` is aimed at:** Incorrect writes to x0 or the intended destination register.
 
-**A bug it would *not* see, even fully closed:** a wrong result for certain operand values, since the cross does not look at values.
+The branch cross samples expected ISS outcomes, not actual DUT outcomes. Coverage measures stimulus, not correctness. `rv.dest` also samples bits 11:7 for SW and BEQ, which are excluded only from the cross.
+
+**A bug it would *not* see, even fully closed:** Faults that depend on specific operand values.
 
 ## 5. Coverage vs. correctness — the blind spots
 
-My model is closed and my suite is green. That still establishes nothing about:
+Reaching 100% coverage does not mean every design requirement was verified.
 
-1. **Operand values and immediates** — the model never bins them, so a bug that only shows up for a negative immediate or a certain value is not shown as reached.
-2. **Data memory and pc** — the scoreboard only compares registers after each instruction, so a bad store or a bad jump target is only caught once it changes a register.
-3. **Words outside the table** — the model only bins the 12 instructions. These are covered by the two sweep tests instead.
+1. **Operand values and immediates** — We do not track specific operand or immediate values.
+2. **Data memory and pc** — The ordinary scoreboard checks registers only. The backward JAL test checks PC separately, and security sweeps compare architectural state.
+3. **Words outside the table** — Security sweeps found state changes in 101 of 131 tested off-table encodings with supported opcodes. The second sweep logs violations without failing, so a passing regression does not establish security.
 
-**Transients in particular:** registers are checked after every instruction, so a wrong value that gets overwritten later is still caught.
+**Transients in particular:** We check x1–x31 after each ordinary scoreboard step, but not within-cycle changes or direct corruption of x0.
 
 ## 6. Correlation with mutation
 
@@ -70,4 +83,6 @@ My model is closed and my suite is green. That still establishes nothing about:
 | Before closing holes (`mutants_mine.yaml`) | 1 / 2 |
 | After closing holes | 2 / 2 |
 
-**Did closing holes raise the score?** Yes. `jal_backward_wrong` survived until we added a backward jump (`test_jal_backward`). It was a reachability problem, since random programs only jump forward.
+**Did closing holes raise the score?** Yes. Adding `test_jal_backward` exposed `jal_backward_wrong`, which forward-only random stimulus could not reach.
+
+Hidden mutation results and detection speed were unavailable, and recorded results were not independently rerun. Alignment, reset behavior, and memory wrapping remain limitations.
