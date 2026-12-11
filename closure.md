@@ -32,9 +32,24 @@ make
 
 **Shape of the curve:** Instruction/destination coverage reached 100% after six programs. Branch coverage stayed at 50% because random branches were forward-only.
 
-![Coverage convergence](coverage_convergence.png)
+```text
+Coverage convergence (%)
 
-The graph shows instruction/destination coverage and branch coverage. The final point represents the directed test. Full results are in `curve.csv`.
+100 |             A-----------A-----------X
+ 75 |        /                            /
+ 65 |    A  /                            /
+ 55 | A /                               /
+ 50 | B--B--------B-----------B--------/
+  0 +--------------------------------------
+      1  2        6          30       Directed
+                Random programs         test
+
+A = Instruction/destination coverage
+B = Branch outcome/direction coverage
+X = Both crosses at 100%
+```
+
+Full results are in `curve.csv`. The horizontal spacing is schematic.
 
 **The last bins to close, and what it took:**
 
