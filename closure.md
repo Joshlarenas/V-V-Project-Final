@@ -32,16 +32,9 @@ make
 
 **Shape of the curve:** Instruction/destination coverage reached 100% after six programs. Branch coverage stayed at 50% because random branches were forward-only.
 
-```mermaid
-xychart-beta
-    title "Coverage convergence"
-    x-axis "Programs (31 = directed loop)" [1, 2, 3, 4, 5, 6, 30, 31]
-    y-axis "Coverage (%)" 0 --> 100
-    line [55, 65, 90, 95, 95, 100, 100, 100]
-    line [50, 50, 50, 50, 50, 50, 50, 100]
-```
+![Coverage convergence](coverage_convergence.png)
 
-The first line shows instruction/destination coverage, and the second shows branch coverage. The final point represents the directed test. Full results are in `curve.csv`.
+The graph shows instruction/destination coverage and branch coverage. The final point represents the directed test. Full results are in `curve.csv`.
 
 **The last bins to close, and what it took:**
 
